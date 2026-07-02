@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Tier Flask App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 {
+            color: #1a1a2e;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e8f4fd;
+            color: #0077b6;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+        }
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus {
+            border-color: #0077b6;
+        }
+        button {
+            padding: 12px 24px;
+            background: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background: #005f92; }
+        .messages-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 12px;
+        }
+        .message-list { list-style: none; }
+        .message-item {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .message-text { color: #333; font-size: 14px; }
+        .message-time { color: #aaa; font-size: 12px; }
+        .empty { color: #aaa; font-size: 14px; text-align: center; padding: 20px 0; }
+        .tech-stack {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tech-badge {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .t1 { background:#fff3e0; color:#e65100; }
+        .t2 { background:#e8f5e9; color:#2e7d32; }
+        .t3 { background:#fce4ec; color:#c62828; }
+        .t4 { background:#e3f2fd; color:#1565c0; }
+        .t5 { background:#f3e5f5; color:#6a1b9a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Two-Tier Flask App</h1>
+        <p class="subtitle">Flask + MySQL · Dockerized · CI/CD with Jenkins</p>
+        <div class="badge">DevOps Project</div>
+
+        <form method="POST" action="/">
+            <input type="text" name="message" placeholder="Type a message..." required>
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="messages-title">Messages ({{ messages|length }})</div>
+        <ul class="message-list">
+            {% if messages %}
+                {% for message, created_at in messages %}
+                <li class="message-item">
+                    <span class="message-text">{{ message }}</span>
+                    <span class="message-time">{{ created_at.strftime('%b %d, %H:%M') if created_at else '' }}</span>
+                </li>
+                {% endfor %}
+            {% else %}
+                <p class="empty">No messages yet. Submit one above!</p>
+            {% endif %}
+        </ul>
+
+        <div class="tech-stack">
+            <span class="tech-badge t1">Flask</span>
+            <span class="tech-badge t2">MySQL</span>
+            <span class="tech-badge t3">Docker</span>
+            <span class="tech-badge t4">Jenkins</span>
+            <span class="tech-badge t5">AWS EC2</span>
+        </div>
+    </div>
+</body>
+</html>
